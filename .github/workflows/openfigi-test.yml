@@ -11,15 +11,28 @@ jobs:
         env:
           OPENFIGI_API_KEY: ${{ secrets.OPENFIGI_API_KEY }}
         run: |
+          echo "--- AAPL options, broad range ---"
           curl -s -X POST "https://api.openfigi.com/v3/mapping" \
             -H "Content-Type: application/json" \
             -H "X-OPENFIGI-APIKEY: $OPENFIGI_API_KEY" \
             -d '[
               {
                 "idType": "BASE_TICKER",
-                "idValue": "NVDA",
+                "idValue": "AAPL",
                 "securityType2": "Option",
                 "expiration": ["2027-01-01", "2027-12-31"]
+              }
+            ]' | python3 -m json.tool
+
+          echo "--- AAPL options, exact sample format from OpenFIGI docs (TSLA-style) ---"
+          curl -s -X POST "https://api.openfigi.com/v3/mapping" \
+            -H "Content-Type: application/json" \
+            -H "X-OPENFIGI-APIKEY: $OPENFIGI_API_KEY" \
+            -d '[
+              {
+                "idType": "BASE_TICKER",
+                "idValue": "AAPL 10 C200",
+                "securityType2": "Option"
               }
             ]' | tee openfigi_result.json | python3 -m json.tool
 
