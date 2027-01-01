@@ -74,10 +74,10 @@ CREATE TABLE instruments (
     arta_identifier TEXT,   -- Arta broker-supplied raw identifier; used to match/enrich this row
     swissq_identifier TEXT, -- Swissquote broker-supplied raw identifier; used to match/enrich this row
     asset_class TEXT NOT NULL CHECK (asset_class IN (
-        'EQUITY', 'FIXED_INCOME', 'DERIVATIVE', 'FUND', 'STRUCTURED_PRODUCT', 'CASH'
+        'EQUITY', 'FIXED_INCOME', 'DERIVATIVE', 'FUND', 'STRUCTURED_PRODUCT', 'CASH', 'CRYPTO'
     )),
     instrument_type TEXT NOT NULL CHECK (instrument_type IN (
-        'COMMON_STOCK', 'CORP_BOND', 'OPTION', 'ETF', 'AUTOCALLABLE_NOTE'
+        'COMMON_STOCK', 'CORP_BOND', 'OPTION', 'ETF', 'AUTOCALLABLE_NOTE', 'CRYPTOCURRENCY'
     )), -- NOTE: extend this list as new instrument types are onboarded
     trading_currency TEXT NOT NULL,
     settlement_currency TEXT NOT NULL,
