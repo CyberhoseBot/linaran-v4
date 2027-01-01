@@ -15,8 +15,8 @@ jobs:
             -H "Content-Type: application/json" \
             -H "X-OPENFIGI-APIKEY: $OPENFIGI_API_KEY" \
             -d '[
-              {"idType": "ID_ISIN", "idValue": "US0378331005"},
-              {"idType": "ID_ISIN", "idValue": "US67066G1040"}
+              {"idType": "ID_ISIN", "idValue": "US26923N5389"},
+              {"idType": "ID_ISIN", "idValue": "US26923N8359"}
             ]' | tee openfigi_result.json | python3 -m json.tool
 
       - name: Upload raw result
