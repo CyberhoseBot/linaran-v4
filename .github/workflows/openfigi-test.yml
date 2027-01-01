@@ -1,0 +1,26 @@
+name: OpenFIGI test lookup
+
+on:
+  workflow_dispatch: {}
+
+jobs:
+  test-lookup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Query OpenFIGI for 2 sample ISINs
+        env:
+          OPENFIGI_API_KEY: ${{ secrets.OPENFIGI_API_KEY }}
+        run: |
+          curl -s -X POST "https://api.openfigi.com/v3/mapping" \
+            -H "Content-Type: application/json" \
+            -H "X-OPENFIGI-APIKEY: $OPENFIGI_API_KEY" \
+            -d '[
+              {"idType": "ID_ISIN", "idValue": "US0378331005"},
+              {"idType": "ID_ISIN", "idValue": "US67066G1040"}
+            ]' | tee openfigi_result.json | python3 -m json.tool
+
+      - name: Upload raw result
+        uses: actions/upload-artifact@v4
+        with:
+          name: openfigi-test-result
+          path: openfigi_result.json
