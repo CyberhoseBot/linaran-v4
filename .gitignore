@@ -1,0 +1,16 @@
+# Data-boundary rule: real data never enters this repository.
+# Only code and schema structure belong here. See DECISIONS.md.
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Raw statements and exports
+*.csv
+*.tsv
+*.pdf
+
+# Anything explicitly marked as local-only data
+/data/
+/local/

@@ -1,0 +1,20 @@
+name: CI
+
+# Placeholder CI skeleton. There is no application code in this repo yet, so
+# this workflow only confirms that GitHub Actions is wired up. Replace the
+# steps below with real build/lint/test steps once there is a tech stack.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  placeholder:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: CI skeleton is wired up
+        run: echo "CI skeleton running. No real checks yet — add build/lint/test steps once there is code to check."
