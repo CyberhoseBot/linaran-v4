@@ -70,7 +70,7 @@ CREATE TABLE instruments (
     ),
     issuer_id TEXT REFERENCES issuers(issuer_id),
     name TEXT NOT NULL,
-    short_name TEXT,
+    ticker TEXT,
     aa_identifier TEXT, -- AA broker-supplied raw identifier; used to match/enrich this row
     sq_identifier TEXT, -- SQ broker-supplied raw identifier; used to match/enrich this row
     aa_name TEXT,   -- AA broker-supplied raw name
