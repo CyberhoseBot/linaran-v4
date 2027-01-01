@@ -71,12 +71,12 @@ CREATE TABLE instruments (
     issuer_id TEXT REFERENCES issuers(issuer_id),
     name TEXT NOT NULL,
     short_name TEXT,
-    aa_identifier TEXT, -- Arta broker-supplied raw identifier; used to match/enrich this row
-    sq_identifier TEXT, -- Swissquote broker-supplied raw identifier; used to match/enrich this row
-    aa_name TEXT,   -- Arta broker-supplied raw name
-    sq_name TEXT,   -- Swissquote broker-supplied raw name
-    aa_symbol TEXT, -- Arta broker-supplied raw symbol
-    sq_symbol TEXT, -- Swissquote broker-supplied raw symbol
+    aa_identifier TEXT, -- AA broker-supplied raw identifier; used to match/enrich this row
+    sq_identifier TEXT, -- SQ broker-supplied raw identifier; used to match/enrich this row
+    aa_name TEXT,   -- AA broker-supplied raw name
+    sq_name TEXT,   -- SQ broker-supplied raw name
+    aa_symbol TEXT, -- AA broker-supplied raw symbol
+    sq_symbol TEXT, -- SQ broker-supplied raw symbol
     asset_class TEXT NOT NULL CHECK (asset_class IN (
         'EQUITY', 'FIXED_INCOME', 'DERIVATIVE', 'FUND', 'STRUCTURED_PRODUCT', 'CASH', 'CRYPTO'
     )),
