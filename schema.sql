@@ -77,6 +77,7 @@ CREATE TABLE instruments (
     sq_name TEXT,   -- SQ broker-supplied raw name
     aa_symbol TEXT, -- AA broker-supplied raw symbol
     sq_symbol TEXT, -- SQ broker-supplied raw symbol
+    figi TEXT, -- Bloomberg Financial Instrument Global Identifier, from OpenFIGI static-data enrichment
     asset_class TEXT NOT NULL CHECK (asset_class IN (
         'EQUITY', 'FIXED_INCOME', 'DERIVATIVE', 'FUND', 'STRUCTURED_PRODUCT', 'CASH', 'CRYPTO'
     )),
