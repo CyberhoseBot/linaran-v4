@@ -7,32 +7,18 @@ jobs:
   test-lookup:
     runs-on: ubuntu-latest
     steps:
-      - name: Query OpenFIGI for 2 sample ISINs
+      - name: Query OpenFIGI using the dedicated OCC_SYMBOL option type
         env:
           OPENFIGI_API_KEY: ${{ secrets.OPENFIGI_API_KEY }}
         run: |
-          echo "--- AAPL options, broad range ---"
+          echo "--- AAPL real option, OCC_SYMBOL: AAPL \$325 call exp 2027-01-15 ---"
           curl -s -X POST "https://api.openfigi.com/v3/mapping" \
             -H "Content-Type: application/json" \
             -H "X-OPENFIGI-APIKEY: $OPENFIGI_API_KEY" \
             -d '[
               {
-                "idType": "BASE_TICKER",
-                "idValue": "AAPL",
-                "securityType2": "Option",
-                "expiration": ["2027-01-01", "2027-12-31"]
-              }
-            ]' | python3 -m json.tool
-
-          echo "--- AAPL options, exact sample format from OpenFIGI docs (TSLA-style) ---"
-          curl -s -X POST "https://api.openfigi.com/v3/mapping" \
-            -H "Content-Type: application/json" \
-            -H "X-OPENFIGI-APIKEY: $OPENFIGI_API_KEY" \
-            -d '[
-              {
-                "idType": "BASE_TICKER",
-                "idValue": "AAPL 10 C200",
-                "securityType2": "Option"
+                "idType": "OCC_SYMBOL",
+                "idValue": "AAPL  270115C00325000"
               }
             ]' | tee openfigi_result.json | python3 -m json.tool
 
